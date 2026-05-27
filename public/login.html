@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f4">
+<title>로그인 · 회생파산지원보호센터</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f1a2e'/><text x='16' y='22' text-anchor='middle' font-family='serif' font-size='18' font-weight='900' fill='%23c9a96e'>主</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/lp/" class="brand" aria-label="회생파산지원보호센터">
+      <span class="brand-mark">主</span>
+      <span class="brand-name">
+        회생파산지원보호센터
+        <small>회생파산지원보호센터 · 인천</small>
+      </span>
+    </a>
+    <div class="site-menu">
+      <a href="/lp/">홈</a>
+      <a href="/index.html">자가진단</a>
+      <a href="/lp/#lp-form">상담신청</a>
+      <a class="nav-cta" href="tel:032-861-4477" aria-label="대표 전화 걸기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        032-861-4477
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-shell">
+  <aside class="auth-side">
+    <a href="/" class="brand">
+      <span class="brand-mark">主</span>
+      <span class="brand-name">
+        회생파산지원보호센터
+        <small>대표변호사 황찬욱</small>
+      </span>
+    </a>
+    <div>
+      <h2>
+        복잡한 채무,<br>
+        <em>전문가와 함께</em> 해결하세요
+      </h2>
+      <p class="sub">
+        회원가입 후 진단 이력과 상담 신청, 결제 내역을 한 곳에서 관리하실 수 있습니다.
+      </p>
+    </div>
+    <div class="quote">
+      “법률 상담은 선택이 아닌 필수입니다.<br>혼자 결정하기 어려운 때, 전문가의 도움을 받으세요.”
+    </div>
+  </aside>
+
+  <div class="auth-form-wrap">
+    <div class="auth-form-card">
+      <h3 class="auth-title">시작하기</h3>
+      <p class="auth-sub">이름과 전화번호만 입력하시면 됩니다.<br>이미 가입하신 분은 그대로 다시 입력하시면 자동으로 들어갑니다.</p>
+
+      <form class="auth-form" id="form-register">
+        <div class="field">
+          <input type="text" id="reg-name" placeholder="이름" maxlength="20" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <input type="tel" id="reg-phone" placeholder="전화번호 (예: 010-1234-5678)" maxlength="20" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="auth-error" id="reg-error"></div>
+        <button type="submit" class="auth-submit">시작하기</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const ERR = {
+  MISSING_FIELDS: '이름과 전화번호를 모두 입력해주세요.',
+  INVALID_PHONE: '전화번호 형식이 올바르지 않습니다.',
+};
+
+document.getElementById('form-register').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('reg-error');
+  err.textContent = '';
+  try {
+    const res = await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('reg-name').value.trim(),
+        phone: document.getElementById('reg-phone').value.trim(),
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) { err.textContent = ERR[data.error] || '가입 실패'; return; }
+    location.href = new URLSearchParams(location.search).get('next') || '/my/';
+  } catch { err.textContent = '서버 오류. 잠시 후 다시 시도해주세요.'; }
+});
+</script>
+<script src="/js/native-init.js"></script>
+</body>
+</html>

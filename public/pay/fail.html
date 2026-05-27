@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결제 실패 · 회생파산지원보호센터</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f1a2e'/><text x='16' y='22' text-anchor='middle' font-family='serif' font-size='18' font-weight='900' fill='%23c9a96e'>主</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="pay-shell">
+
+<nav class="my-nav">
+  <div class="my-nav-inner">
+    <a href="/lp/" class="brand" aria-label="회생파산지원보호센터">
+      <span class="brand-mark">主</span>
+      <span class="brand-name">
+        회생파산지원보호센터
+        <small>결제 결과</small>
+      </span>
+    </a>
+    <div class="site-menu">
+      <a href="/lp/">홈</a>
+      <a href="/index.html">자가진단</a>
+      <a href="/lp/#lp-form">상담신청</a>
+      <a class="nav-cta" href="tel:032-861-4477" aria-label="대표 전화 걸기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        032-861-4477
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="pay-body" style="max-width:560px">
+  <div class="pay-result fail">
+    <div class="pay-result-icon">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </div>
+    <h2>결제가 취소되었습니다</h2>
+    <p style="color:var(--ink-500);margin-top:10px" id="msg">사용자가 결제를 취소하셨거나 오류가 발생했습니다.</p>
+    <div class="pay-result-actions" style="margin-top:28px" id="actions">
+      <a href="/pay" class="btn btn-dark" style="padding:12px 20px;font-size:14px">다시 시도</a>
+      <a href="/my/" class="btn btn-outline" style="padding:12px 20px;font-size:14px">마이페이지</a>
+    </div>
+  </div>
+</main>
+
+<script>
+const q = new URLSearchParams(location.search);
+const code = q.get('code'); const msg = q.get('message');
+if (msg) document.getElementById('msg').textContent = `${msg}${code ? ' (' + code + ')' : ''}`;
+if (q.get('from') === 'app') {
+  document.getElementById('actions').innerHTML =
+    '<a href="juanlaw://pay/fail" class="btn btn-dark" style="padding:14px 24px;font-size:15px;display:inline-block">앱으로 돌아가기</a>';
+  setTimeout(() => { location.href = 'juanlaw://pay/fail'; }, 1500);
+}
+</script>
+</body>
+</html>

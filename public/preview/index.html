@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f4">
+<meta name="robots" content="noindex">
+<title>앱 미리보기 · 회생파산지원보호센터</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f1a2e'/><text x='16' y='22' text-anchor='middle' font-family='serif' font-size='18' font-weight='900' fill='%23c9a96e'>主</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<style>
+:root {
+  --navy-950: #0a1220;
+  --navy-900: #0f1a2e;
+  --gold-600: #c9a96e;
+  --gold-500: #d4b887;
+  --gold-700: #a8895a;
+  --cream-50: #faf8f4;
+  --ink-100: #ebedf2;
+  --ink-200: #d8dbe3;
+  --ink-500: #6b7489;
+  --ink-700: #3d4761;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 25% 15%, rgba(201,169,110,0.10), transparent 55%),
+    linear-gradient(180deg, #ffffff, var(--cream-50));
+  color: var(--navy-900);
+  display: grid;
+  place-items: center;
+  padding: 32px 16px 48px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 280px auto;
+  gap: 40px;
+  align-items: start;
+  width: 100%;
+  max-width: 880px;
+}
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; gap: 24px; }
+  .panel { order: 2; }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.brand-mark {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+  color: var(--navy-950);
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 900;
+  font-size: 22px;
+  display: grid; place-items: center;
+  box-shadow: 0 8px 22px -6px rgba(201,169,110,0.5);
+}
+.brand-name { font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 17px; color: var(--navy-900); }
+.brand-name small { display: block; color: var(--ink-500); font-size: 11px; font-weight: 500; margin-top: 2px; letter-spacing: 0.04em; }
+
+.panel { color: var(--navy-900); }
+.panel h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+.panel h1 em { color: var(--gold-700); font-style: italic; }
+.panel p { color: var(--ink-700); font-size: 14px; line-height: 1.7; margin: 0; }
+
+.field { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 11.5px; font-weight: 700; color: var(--ink-500); text-transform: uppercase; letter-spacing: 0.06em; }
+.field select {
+  padding: 12px 14px;
+  background: #fff;
+  border: 1.5px solid var(--ink-200);
+  border-radius: 10px;
+  color: var(--navy-900);
+  font-size: 14px;
+  font-family: inherit;
+}
+.field select:focus { outline: none; border-color: var(--gold-500); box-shadow: 0 0 0 4px rgba(201,169,110,0.15); }
+
+.actions { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid var(--ink-200);
+  background: #fff;
+  color: var(--navy-900);
+  cursor: pointer;
+  transition: all 180ms;
+}
+.btn:hover { border-color: var(--gold-600); background: #fffaf0; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+  color: var(--navy-950);
+  border: none;
+}
+.btn-primary:hover { transform: translateY(-1px); }
+
+.hint {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: #fffaf0;
+  border-left: 3px solid var(--gold-600);
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-700);
+}
+
+/* 폰 프레임 */
+.phone-frame {
+  position: relative;
+  width: 380px;
+  max-width: 100%;
+  aspect-ratio: 9 / 19;
+  margin: 0 auto;
+  background: #0a0e16;
+  border-radius: 44px;
+  padding: 12px;
+  box-shadow:
+    0 0 0 2px #1a1f2a,
+    0 32px 80px -16px rgba(0,0,0,0.6),
+    0 12px 30px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+.phone-notch { display: none; }
+.phone-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 5px;
+  background: rgba(245,235,214,0.35);
+  border-radius: 999px;
+  z-index: 3;
+  pointer-events: none;
+}
+.phone-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 32px;
+  background: var(--cream-50);
+  display: block;
+}
+
+footer.foot {
+  position: relative;
+  z-index: 1;
+  margin-top: 48px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-500);
+  line-height: 1.7;
+}
+footer.foot a { color: var(--gold-700); }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="panel">
+    <a href="https://3.37.161.198:3008/" class="brand">
+      <span class="brand-mark">主</span>
+      <span class="brand-name">
+        회생파산지원보호센터
+        <small>회생파산지원보호센터 · 인천</small>
+      </span>
+    </a>
+
+    <h1>앱 <em>미리</em> 체험해보세요</h1>
+    <p>실제 출시될 모바일 앱 화면입니다. 우측의 폰 안에서 자유롭게 클릭·진단까지 진행해보실 수 있습니다.</p>
+
+    <div class="field">
+      <label for="page">시작 페이지</label>
+      <select id="page">
+        <option value="/">홈 · 자가진단</option>
+        <option value="/lp/">상담 안내 (LP)</option>
+        <option value="/lp/?v=4">LP · 카피 4 (3분이면 확인)</option>
+        <option value="/lp/?v=7">LP · 카피 7 (기록 남지 않음)</option>
+        <option value="/login?mode=register">회원가입</option>
+        <option value="/login">로그인</option>
+        <option value="/my/">마이페이지</option>
+        <option value="/pay">결제</option>
+        <option value="/terms">이용약관</option>
+        <option value="/privacy">개인정보처리방침</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="reload">새로고침</button>
+      <button class="btn btn-primary" id="open">새 탭에서 직접 보기</button>
+    </div>
+
+    <div class="hint">
+      💡 <strong>실제 앱과 동일한 UI</strong>로 동작합니다.<br>
+      상단 햄버거 메뉴 ☰, 하단 탭바 (진단 · 상담 · 전화 · 마이) 모두 클릭 가능합니다.
+    </div>
+  </div>
+
+  <div class="phone-frame" aria-label="앱 미리보기">
+    <div class="phone-notch"></div>
+    <iframe id="pv" title="앱 미리보기" loading="eager"></iframe>
+    <div class="phone-bar"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div>회생파산지원보호센터 · 대표 황찬욱 · 인천 미추홀구 소성로 197 · 032-861-4477</div>
+  <div style="margin-top:6px">본 페이지는 출시 전 클라이언트 미리보기 용입니다.</div>
+</footer>
+
+<script>
+const iframe = document.getElementById('pv');
+const sel = document.getElementById('page');
+
+// URL 쿼리에서 시작 페이지 받기 — ex: /preview/?start=/lp/
+(function () {
+  const start = new URLSearchParams(location.search).get('start');
+  if (start) {
+    const opt = [...sel.options].find(o => o.value === start);
+    if (opt) sel.value = start;
+    else { const o = document.createElement('option'); o.value = start; o.textContent = start; o.selected = true; sel.appendChild(o); }
+  }
+})();
+
+function render() {
+  const path = sel.value;
+  const sep = path.includes('?') ? '&' : '?';
+  iframe.src = `${path}${sep}preview=app`;
+}
+render();
+
+sel.addEventListener('change', render);
+document.getElementById('reload').addEventListener('click', () => { iframe.src = iframe.src; });
+document.getElementById('open').addEventListener('click', () => { window.open(iframe.src, '_blank'); });
+</script>
+</body>
+</html>

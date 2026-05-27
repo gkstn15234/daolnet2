@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /lp/
+Allow: /terms/
+Allow: /privacy/
+Disallow: /admin/
+Disallow: /my/
+Disallow: /pay/
+Disallow: /api/
+Disallow: /login
+
+Sitemap: /sitemap.xml

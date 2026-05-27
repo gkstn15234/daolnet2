@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1a2e">
+<title>앱 설치 안내 · 큰 글씨</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f1a2e'/><text x='16' y='22' text-anchor='middle' font-family='serif' font-size='18' font-weight='900' fill='%23c9a96e'>主</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1a2e;
+    --gold: #b08c4f;
+    --gold-light: #d4b887;
+    --cream: #faf8f4;
+    --warn: #b78230;
+    --warn-bg: #fff4dd;
+    --danger: #b94343;
+    --success: #2d8a54;
+    --ink: #1a1f2e;
+    --ink-mid: #4a5168;
+    --blue: #2563eb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont,
+                 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 1.1rem;
+    word-break: keep-all;
+  }
+
+  .hero {
+    background: linear-gradient(180deg, #0f1a2e 0%, #182544 100%);
+    color: white;
+    padding: 36px 24px 32px;
+    text-align: center;
+  }
+  .hero .brand-mark {
+    display: inline-block;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    background: var(--gold-light);
+    width: 56px; height: 56px;
+    line-height: 56px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    font-size: 17px;
+    color: #d4d8e0;
+  }
+
+  .download-section {
+    padding: 28px 20px 20px;
+    background: var(--cream);
+  }
+  .download-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 22px;
+    box-shadow: 0 12px 36px -8px rgba(15, 26, 46, 0.18);
+    text-align: center;
+    border: 2px solid var(--gold-light);
+  }
+  .download-card .label {
+    font-size: 18px;
+    color: var(--ink-mid);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .download-card .title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--navy), #1f2d4f);
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 22px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px -8px rgba(15, 26, 46, 0.4);
+    transition: transform 0.15s;
+  }
+  .download-btn:active { transform: scale(0.98); }
+  .download-meta {
+    font-size: 15px;
+    color: var(--ink-mid);
+    margin-top: 14px;
+  }
+
+  .alert {
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn);
+    padding: 18px 20px;
+    margin: 20px;
+    border-radius: 10px;
+    font-size: 18px;
+    color: #6b4d18;
+    line-height: 1.7;
+  }
+  .alert strong { color: var(--warn); font-weight: 800; }
+  .alert.danger {
+    background: #fff0f0;
+    border-left-color: var(--danger);
+    color: #7a1f1f;
+  }
+  .alert.danger strong { color: var(--danger); }
+
+  .steps-title {
+    text-align: center;
+    padding: 28px 20px 4px;
+  }
+  .steps-title h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .steps-title p {
+    font-size: 17px;
+    color: var(--ink-mid);
+    margin-top: 8px;
+  }
+
+  .step {
+    background: white;
+    margin: 16px 20px;
+    border-radius: 18px;
+    padding: 24px 22px;
+    box-shadow: 0 4px 14px -4px rgba(15, 26, 46, 0.1);
+    border: 1px solid #ece6d6;
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .step-number {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-family: 'Noto Serif KR', serif;
+    font-size: 24px;
+    font-weight: 900;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .step-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .step-body {
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .step-body p + p { margin-top: 8px; }
+  .step-body .highlight {
+    background: #fff3d6;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #7a5a18;
+  }
+  .step-body .red { color: var(--danger); font-weight: 700; }
+  .step-body .green { color: var(--success); font-weight: 700; }
+
+  /* 단계 강조: 헷갈리는 단계 */
+  .step.tricky {
+    border: 3px solid #ffcd5b;
+    background: linear-gradient(180deg, #fffbf0, white);
+  }
+  .step.tricky .step-number {
+    background: var(--warn);
+    color: white;
+  }
+  .step.tricky .step-title { color: var(--warn); }
+  .step.tricky .badge {
+    display: inline-block;
+    background: var(--warn);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  /* 실제 캡쳐 화면 */
+  .real-screen {
+    margin: 18px auto 0;
+    max-width: 280px;
+    display: block;
+  }
+  .real-screen img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    border: 2px solid #ece6d6;
+    box-shadow: 0 12px 30px -10px rgba(15, 26, 46, 0.25);
+  }
+  .real-screen .real-caption {
+    font-size: 13px;
+    color: var(--ink-mid);
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  /* 가짜 폰 화면 (도식) */
+  .phone-mock {
+    margin: 18px auto 0;
+    max-width: 280px;
+    background: #1a1f2e;
+    border-radius: 26px;
+    padding: 10px;
+    box-shadow: 0 10px 30px -8px rgba(15, 26, 46, 0.35);
+  }
+  .phone-screen {
+    background: white;
+    border-radius: 18px;
+    padding: 22px 18px;
+    text-align: left;
+    font-size: 14px;
+  }
+  .dialog {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+  .dialog .dialog-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .dialog-icon .mark {
+    width: 30px; height: 30px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #94a3b8, #475569);
+    display: grid; place-items: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .dialog-icon .mark.brand {
+    background: white;
+    color: #6ba6e0;
+    border: 1px solid #e5e7eb;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .dialog-icon .name { font-weight: 800; font-size: 16px; color: var(--ink); }
+  .dialog .dialog-title { font-weight: 800; font-size: 17px; color: var(--ink); margin-bottom: 8px; }
+  .dialog .dialog-body { font-size: 13px; color: #64748b; line-height: 1.55; margin-bottom: 16px; }
+  .dialog .dialog-buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .dialog-btn {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    flex: 1;
+    text-align: center;
+  }
+  .dialog-btn.cancel { color: #64748b; }
+  .dialog-btn.danger { color: #dc2626; }
+  .dialog-btn.primary { color: var(--blue); }
+  .dialog-btn.highlight {
+    background: var(--gold);
+    color: white;
+    box-shadow: 0 0 0 4px rgba(176, 140, 79, 0.25);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .dialog-btn.highlight.small-text { font-size: 13px; padding: 8px 10px; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(176, 140, 79, 0.25); }
+    50%      { box-shadow: 0 0 0 8px rgba(176, 140, 79, 0.1); }
+  }
+  .play-protect {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 16px;
+    text-align: center;
+  }
+  .play-protect-shield {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #475569;
+    display: inline-grid;
+    place-items: center;
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .play-protect .pp-label { font-size: 12px; color: #64748b; margin-bottom: 6px; }
+  .play-protect .pp-title { font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
+  .play-protect .pp-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    background: #f8fafc;
+    margin-bottom: 12px;
+  }
+  .pp-body { font-size: 12px; color: #64748b; line-height: 1.6; margin-bottom: 14px; text-align: center; }
+  .pp-textlink {
+    display: inline-block;
+    padding: 10px 16px;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 12px;
+    text-decoration: underline;
+  }
+  .pp-textlink.highlight-text {
+    background: var(--gold);
+    color: white;
+    border-radius: 99px;
+    text-decoration: none;
+    box-shadow: 0 0 0 4px rgba(176, 140, 79, 0.25);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .pp-button {
+    display: block;
+    background: #5468a8;
+    color: white;
+    padding: 12px;
+    border-radius: 99px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .help {
+    margin: 28px 20px 40px;
+    padding: 22px;
+    background: #f7f4ec;
+    border-radius: 16px;
+    text-align: center;
+  }
+  .help h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .help-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--success);
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 18px 28px;
+    border-radius: 99px;
+    text-decoration: none;
+    margin-top: 8px;
+    box-shadow: 0 8px 20px -6px rgba(45, 138, 84, 0.45);
+  }
+
+  .footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-mid);
+    background: white;
+    border-top: 1px solid #ebe3d1;
+  }
+  .footer strong { color: var(--ink); }
+
+  .ios-note {
+    margin: 20px;
+    padding: 18px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #1e3a8a;
+    display: none;
+  }
+  .ios .ios-note { display: block; }
+  .ios .download-section, .ios .steps-title, .ios .step, .ios .alert { display: none; }
+
+  .install-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #fff;
+    border-bottom: 1px solid #ebe3d1;
+    box-shadow: 0 2px 12px rgba(15, 26, 46, 0.06);
+    padding: 12px 20px;
+  }
+  .install-nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .install-brand {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+    text-decoration: none;
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 800;
+  }
+  .install-brand-mark {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 17px;
+    font-weight: 900;
+  }
+  .install-brand-name {
+    min-width: 0;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .install-brand-name small {
+    display: block;
+    margin-top: 2px;
+    font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
+    color: var(--ink-mid);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .install-menu {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .install-menu a {
+    color: var(--ink-mid);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .install-phone {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: white !important;
+  }
+  @media (max-width: 640px) {
+    .install-nav { padding: 10px 16px; }
+    .install-brand-name { font-size: 14px; }
+    .install-brand-name small { display: none; }
+    .install-brand-mark { width: 32px; height: 32px; font-size: 15px; }
+    .install-menu a:not(.install-phone) { display: none; }
+    .install-phone { padding: 8px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="install-nav">
+  <div class="install-nav-inner">
+    <a href="/lp/" class="install-brand" aria-label="회생파산지원보호센터">
+      <span class="install-brand-mark">主</span>
+      <span class="install-brand-name">
+        회생파산지원보호센터
+        <small>회생파산지원보호센터 · 인천</small>
+      </span>
+    </a>
+    <div class="install-menu">
+      <a href="/lp/">홈</a>
+      <a href="/index.html">자가진단</a>
+      <a href="/lp/#lp-form">상담신청</a>
+      <a class="install-phone" href="tel:032-861-4477">032-861-4477</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="brand-mark">主</div>
+  <h1>앱 설치 안내</h1>
+  <p>아래 순서대로 따라하시면 됩니다</p>
+</header>
+
+<div class="ios-note">
+  📱 아이폰을 쓰고 계신가요?<br>
+  아이폰은 별도 설치가 필요 없습니다. 아래 번호로 전화 주세요.
+</div>
+
+<section class="download-section">
+  <div class="download-card">
+    <div class="label">1단계</div>
+    <div class="title">아래 큰 버튼을 누르세요</div>
+    <a class="download-btn" href="/downloads/app-debug.apk" download>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      앱 다운로드
+    </a>
+    <div class="download-meta">크기: 약 8MB · 안드로이드용</div>
+  </div>
+</section>
+
+<div class="alert">
+  ⚠️ 다운로드 후 <strong>경고가 여러 번</strong> 나옵니다.<br>
+  당황하지 마시고 <strong>아래 안내대로 하나씩 따라 누르시면</strong> 정상 설치됩니다.
+</div>
+
+<div class="steps-title">
+  <h2>설치 순서 (총 7단계)</h2>
+  <p>실제 화면 그대로 표시했습니다</p>
+</div>
+
+<!-- 2단계 -->
+<div class="step">
+  <div class="step-head">
+    <div class="step-number">2</div>
+    <div class="step-title">"내 파일" 앱을 여세요</div>
+  </div>
+  <div class="step-body">
+    <p>홈 화면에서 <span class="highlight">"내 파일"</span> (노란색 폴더) 누르기</p>
+    <p>그 안에서 <span class="highlight">"다운로드"</span> 누르기</p>
+  </div>
+  <div class="real-screen">
+    <img src="/install/img/step-01.jpg" alt="내 파일 화면 — 다운로드 위치 표시">
+    <div class="real-caption">⬆ 빨간 동그라미 친 "다운로드" 누르기</div>
+  </div>
+</div>
+
+<!-- 3단계 -->
+<div class="step">
+  <div class="step-head">
+    <div class="step-number">3</div>
+    <div class="step-title">"app-debug.apk" 파일을<br>누르세요</div>
+  </div>
+  <div class="step-body">
+    <p>다운로드 폴더 안에 <span class="highlight">app-debug.apk</span> 파일이 있습니다.</p>
+    <p>그 파일을 손가락으로 한 번 누르세요.</p>
+  </div>
+  <div class="real-screen">
+    <img src="/install/img/step-02.jpg" alt="다운로드 폴더 — app-debug.apk 위치 표시">
+    <div class="real-caption">⬆ 빨간 동그라미 친 "app-debug.apk" 누르기</div>
+  </div>
+</div>
+
+<!-- 4단계 -->
+<div class="step">
+  <div class="step-head">
+    <div class="step-number">4</div>
+    <div class="step-title">"설치" 누르기</div>
+  </div>
+  <div class="step-body">
+    <p>"회생파산지원보호센터 - 이 앱을 설치하시겠습니까?" 라고 뜹니다.</p>
+    <p class="green">✅ 오른쪽 "설치" 누르기</p>
+  </div>
+  <div class="real-screen">
+    <img src="/install/img/step-03.jpg" alt="회생파산지원보호센터 — 이 앱을 설치하시겠습니까?">
+    <div class="real-caption">⬆ 오른쪽 "설치" 누르기 (빨간 ✓ 표시)</div>
+  </div>
+</div>
+
+<!-- 5단계 (헷갈리는 단계) -->
+<div class="step tricky">
+  <div class="step-head">
+    <div class="step-number">5</div>
+    <div>
+      <div class="badge">⚠️ 헷갈리는 단계</div>
+      <div class="step-title">"무시하고 설치"<br>왼쪽 글자를 누르세요</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <p><strong>"앱 설치가 권장되지 않음"</strong>이라는 경고가 나옵니다.</p>
+    <p>겁먹지 마세요. <span class="highlight">왼쪽 "무시하고 설치"</span>를 누르시면 됩니다.</p>
+    <p class="red">❌ "설치 안 함" 누르지 마세요 (오른쪽)</p>
+    <p class="green">✅ "무시하고 설치" 누르세요 (왼쪽)</p>
+  </div>
+  <div class="real-screen">
+    <img src="/install/img/step-04.jpg" alt="앱 설치가 권장되지 않음 — 무시하고 설치">
+    <div class="real-caption">⬆ 왼쪽 "무시하고 설치" 누르기 (빨간 ✓ 표시)</div>
+  </div>
+</div>
+
+<!-- 6단계 (매우 헷갈리는 단계) -->
+<div class="step tricky">
+  <div class="step-head">
+    <div class="step-number">6</div>
+    <div>
+      <div class="badge">⚠️ 가장 헷갈림</div>
+      <div class="step-title">"세부정보 더보기"를<br>누르세요</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <p><strong>"Google Play 프로텍트"</strong> 화면이 나옵니다.</p>
+    <p>큰 파란 버튼(앱 검사 / 앱 설치 안함) 위에 있는 <span class="highlight">"세부정보 더보기 ▼"</span>라는 작은 글씨를 누르세요.</p>
+    <p class="red">❌ 큰 파란 버튼 누르지 마세요</p>
+    <p class="green">✅ 가운데 작은 "세부정보 더보기" 누르세요</p>
+  </div>
+  <div class="real-screen">
+    <img src="/install/img/step-05.jpg" alt="Google Play 프로텍트 — 세부정보 더보기">
+    <div class="real-caption">⬆ 가운데 작은 "세부정보 더보기 ▼" 누르기 (빨간 동그라미)</div>
+  </div>
+</div>
+
+<!-- 7단계 (마무리 헷갈림) -->
+<div class="step tricky">
+  <div class="step-head">
+    <div class="step-number">7</div>
+    <div>
+      <div class="badge">⚠️ 마지막 헷갈림</div>
+      <div class="step-title">"검사 없이 설치"를<br>누르세요</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <p>"세부정보 더보기"를 누르면 새로운 글자가 나타납니다.</p>
+    <p><span class="highlight">"검사 없이 설치"</span>라는 작은 글씨를 누르세요.</p>
+    <div style="margin:14px 0;padding:14px 16px;background:#eef6ff;border-left:5px solid var(--blue);border-radius:8px">
+      <p style="margin:0;font-size:17px;color:#1e3a8a;font-weight:700">🔒 잠금 화면이 나타나면?</p>
+      <p style="margin:6px 0 0;font-size:16px;color:#1e3a8a;line-height:1.6">
+        평소에 휴대폰 켤 때 쓰시는 <strong>패턴·비밀번호·지문</strong>으로 풀어주세요.
+        <br>새로 만들 필요 없이 <strong>원래 쓰던 그대로</strong> 입력하시면 됩니다.
+      </p>
+    </div>
+    <p>잠시 후 <strong>"앱이 설치되었습니다"</strong>가 나오면 성공!</p>
+  </div>
+  <div class="real-screen">
+    <img src="/install/img/step-06.jpg" alt="Google Play 프로텍트 — 검사 없이 설치">
+    <div class="real-caption">⬆ "검사 없이 설치" 누르기 (빨간 동그라미)</div>
+  </div>
+</div>
+
+<!-- 완료 -->
+<div class="step" style="border:3px solid var(--success);background:linear-gradient(180deg,#f0faf5,white)">
+  <div class="step-head">
+    <div class="step-number" style="background:var(--success);color:white">✓</div>
+    <div class="step-title" style="color:var(--success)">설치 완료!<br>"열기" 누르세요</div>
+  </div>
+  <div class="step-body">
+    <p>"회생파산지원보호센터 - 앱이 설치되었습니다"가 뜹니다.</p>
+    <p class="green">✅ 오른쪽 "열기"를 누르시면 앱이 실행됩니다.</p>
+    <p>다음부터는 홈 화면에서 <strong>主</strong> 아이콘 "회생파산지원보호센터"을 누르면 됩니다.</p>
+  </div>
+  <div class="real-screen">
+    <img src="/install/img/step-07.jpg" alt="회생파산지원보호센터 앱이 설치되었습니다">
+    <div class="real-caption">⬆ 오른쪽 "열기" 누르기 (빨간 ✓ 표시) — 끝!</div>
+  </div>
+</div>
+
+<script>
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    document.body.classList.add('ios');
+  }
+</script>
+
+</body>
+</html>
